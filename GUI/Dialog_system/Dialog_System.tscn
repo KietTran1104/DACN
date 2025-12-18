@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://b7j1u7cgqjcl2"]
+[gd_scene load_steps=16 format=3 uid="uid://b7j1u7cgqjcl2"]
 
 [ext_resource type="Script" uid="uid://1rudilyvxp6h" path="res://GUI/Dialog_system/Scripts/dialogs_System.gd" id="1_ancoc"]
 [ext_resource type="Texture2D" uid="uid://cn47nvs4qr18d" path="res://GUI/Dialog_system/Sprites/text-bubble.png" id="2_83v83"]
@@ -6,6 +6,8 @@
 [ext_resource type="FontFile" uid="uid://dkd7vnr8yq8o6" path="res://GUI/fonts/Abaddon Bold.ttf" id="4_uttxa"]
 [ext_resource type="Texture2D" uid="uid://cbjnt02b5xojv" path="res://npc/sprites/portraits/npc_portrait_01.png" id="5_uttxa"]
 [ext_resource type="FontFile" uid="uid://boytf0ye8r56y" path="res://GUI/fonts/m5x7.ttf" id="6_2wk76"]
+[ext_resource type="Script" uid="uid://c1gmqjy3uihi3" path="res://GUI/Dialog_system/Scripts/dialog_portrait.gd" id="6_38ewp"]
+[ext_resource type="AudioStream" uid="uid://dkng15eluc2ix" path="res://GUI/Dialog_system/audio/voice_blip.wav" id="6_v3bun"]
 
 [sub_resource type="Gradient" id="Gradient_ancoc"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -146,10 +148,14 @@ text = "Nameck
 position = Vector2(50, 195)
 texture = ExtResource("5_uttxa")
 hframes = 4
+script = ExtResource("6_38ewp")
 
 [node name="Timer" type="Timer" parent="DialogGUI"]
+one_shot = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DialogGUI"]
+stream = ExtResource("6_v3bun")
+max_polyphony = 6
 
 [node name="DialogProgressIndicator" type="PanelContainer" parent="DialogGUI"]
 self_modulate = Color(0, 0.6125538, 0.28199506, 1)

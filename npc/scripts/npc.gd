@@ -36,7 +36,6 @@ func gather_interactables() -> void:
 			c.finished.connect( _on_interaction_finished )
 
 
-
 func _on_player_interacted() -> void:
 	update_direction( PlayerManager.player.global_position )
 	state = "idle"

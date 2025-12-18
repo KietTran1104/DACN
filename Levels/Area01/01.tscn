@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=4 uid="uid://dmhxu0djupk6j"]
+[gd_scene load_steps=29 format=4 uid="uid://dmhxu0djupk6j"]
 
 [ext_resource type="Script" uid="uid://bdd60vu1neqnx" path="res://Levels/scripts/level.gd" id="1_22ele"]
 [ext_resource type="PackedScene" uid="uid://db3pnxlkan77j" path="res://Tile maps/grass-01.tscn" id="1_chooo"]
@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://bs2j0omgl2ke2" path="res://Interactables/Dialog/Script/dialog_text.gd" id="25_7f7fh"]
 [ext_resource type="PackedScene" uid="uid://dyhn3j7qk4dqw" path="res://npc/patrol_location.tscn" id="25_blojo"]
 [ext_resource type="Resource" uid="uid://cdc3sykvmnn27" path="res://npc/00_npcs/00_hero.tres" id="26_udmb2"]
+[ext_resource type="Resource" uid="uid://bqfxxks18ou8u" path="res://npc/00_npcs/npc_02.tres" id="28_7f7fh"]
 
 [node name="01" type="Node2D"]
 light_mask = 65537
@@ -153,16 +154,16 @@ text = "Chào nhà lữ hành"
 npc_info = ExtResource("21_t1cxi")
 metadata/_custom_type_script = "uid://bs2j0omgl2ke2"
 
-[node name="DialogText3" type="Node" parent="NPC/DialogInteract"]
-script = ExtResource("25_7f7fh")
-text = "chào mừng đến với lang tân thủ"
-npc_info = ExtResource("21_t1cxi")
-metadata/_custom_type_script = "uid://bs2j0omgl2ke2"
-
 [node name="DialogText2" type="Node" parent="NPC/DialogInteract"]
 script = ExtResource("25_7f7fh")
 text = "xin chào"
 npc_info = ExtResource("26_udmb2")
+metadata/_custom_type_script = "uid://bs2j0omgl2ke2"
+
+[node name="DialogText3" type="Node" parent="NPC/DialogInteract"]
+script = ExtResource("25_7f7fh")
+text = "chào mừng đến với lang tân thủ"
+npc_info = ExtResource("21_t1cxi")
 metadata/_custom_type_script = "uid://bs2j0omgl2ke2"
 
 [node name="NPC2" parent="." instance=ExtResource("20_suexf")]
@@ -172,3 +173,10 @@ position = Vector2(330, 377)
 wander_range = 3
 
 [node name="DialogInteract" parent="NPC2" instance=ExtResource("24_mpmqi")]
+
+[node name="DialogText" type="Node" parent="NPC2/DialogInteract"]
+script = ExtResource("25_7f7fh")
+text = "chào nhà lữ hành
+"
+npc_info = ExtResource("28_7f7fh")
+metadata/_custom_type_script = "uid://bs2j0omgl2ke2"

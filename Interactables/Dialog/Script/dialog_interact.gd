@@ -29,8 +29,9 @@ func _ready() -> void:
 func player_interact() -> void:
 	player_interacted.emit()
 	await get_tree().process_frame
-	DialogSystem.finished.connect( _on_dialog_finished )
+	await get_tree().process_frame
 	DialogSystem.show_dialog( dialog_items )
+	DialogSystem.finished.connect( _on_dialog_finished )
 	pass
 
 
