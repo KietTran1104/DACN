@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://n2yxvfn5ccn0"]
+
+[ext_resource type="Script" uid="uid://dml33c6xbfpfl" path="res://Props/Plants/plant.gd" id="1_flvmi"]
+[ext_resource type="Texture2D" uid="uid://ddl1mx8v4qtxh" path="res://Props/Sprites/Pixel Tree Animated Pack - Helm3t/PNG/No Shadow/Tree 1/Tree1_cut_left1_ns.png" id="2_pjlxj"]
+[ext_resource type="PackedScene" uid="uid://cc7dplnn1bcdx" path="res://GeneralNodes/HitBox/hit_box.tscn" id="3_pjlxj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i82tl"]
+size = Vector2(55, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wh5vm"]
+
+[node name="Plantblock1" type="Node2D"]
+script = ExtResource("1_flvmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_pjlxj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_i82tl")
+
+[node name="HitBox" parent="." instance=ExtResource("3_pjlxj")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_wh5vm")

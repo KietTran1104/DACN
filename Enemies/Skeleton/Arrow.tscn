@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://h5pb4oc6ig6b"]
+
+[ext_resource type="Script" uid="uid://d23py0aflh4f" path="res://Enemies/Skeleton/Arrow.gd" id="1_ys5hc"]
+[ext_resource type="Texture2D" uid="uid://5fbyrmxac45o" path="res://Enemies/Skeleton/Archer Skeleton.png" id="2_vory3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0216"]
+atlas = ExtResource("2_vory3")
+region = Rect2(560, 80, 40, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hcg7h"]
+size = Vector2(22, 7)
+
+[node name="Arrow" type="Area2D"]
+collision_layer = 2048
+monitoring = false
+monitorable = false
+script = ExtResource("1_ys5hc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 0)
+scale = Vector2(0.95, 1)
+texture = SubResource("AtlasTexture_a0216")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_hcg7h")

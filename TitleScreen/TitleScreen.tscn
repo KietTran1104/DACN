@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 uid="uid://tw6oxgsnaf6q"]
+
+[ext_resource type="Texture2D" uid="uid://bcpaco508w0ey" path="res://TitleScreen/Gemini_Generated_Image_do3bwkdo3bwkdo3b.png" id="1_bkvni"]
+[ext_resource type="Script" uid="uid://coycy6rr7745y" path="res://TitleScreen/TitleScreen.gd" id="1_ntd8f"]
+[ext_resource type="AudioStream" uid="uid://dgbtg04xsawll" path="res://TitleScreen/exploration-chiptune-rpg-adventure-theme-336428.mp3" id="3_uidrc"]
+[ext_resource type="Texture2D" uid="uid://bito86qh5uoy8" path="res://Tile maps/fence.tscn.tres" id="4_uidrc"]
+[ext_resource type="Shader" uid="uid://bpjpaa0s5ilbh" path="res://TitleScreen/TitleScreen.gdshader" id="5_ufa0f"]
+[ext_resource type="Texture2D" uid="uid://b5uelvfionquk" path="res://TitleScreen/Gemini_Generated_Image_7grz8m7grz8m7grz-removebg-preview.png" id="6_lawj5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lawj5"]
+shader = ExtResource("5_ufa0f")
+shader_parameter/color_to_discard = Color(1, 1, 1, 1)
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -5.0
+offset_right = -1.0
+offset_bottom = -5.0
+script = ExtResource("1_ntd8f")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 6.0
+offset_right = 523.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bkvni")
+expand_mode = 3
+
+[node name="TitleMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_uidrc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 121.0
+offset_right = 324.0
+offset_bottom = 258.0
+
+[node name="StartButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+action_mode = 0
+button_mask = 0
+text = "Bắt Đầu "
+icon = ExtResource("4_uidrc")
+
+[node name="LoadButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Tải Game"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Thoát "
+
+[node name="GameLogo" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_lawj5")
+layout_mode = 0
+offset_left = 153.0
+offset_top = -4.0
+offset_right = 363.0
+offset_bottom = 162.0
+texture = ExtResource("6_lawj5")
+expand_mode = 3
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

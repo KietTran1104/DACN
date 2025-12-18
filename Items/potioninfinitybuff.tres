@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=7 format=3 uid="uid://67m6ipgl7gjt"]
+
+[ext_resource type="Script" uid="uid://d010ilqm4ja5b" path="res://Items/Item_effect/item_effect.gd" id="1_rdb1g"]
+[ext_resource type="Script" uid="uid://d21x8562pjxpw" path="res://Items/Item_effect/item_effectinvicible.gd" id="2_eo7ht"]
+[ext_resource type="Script" uid="uid://bjxirurou6a6w" path="res://Items/scripts/item_data.gd" id="2_s6vb0"]
+[ext_resource type="Texture2D" uid="uid://c1up24mq11rv2" path="res://Items/sprites/potions.png" id="3_s6vb0"]
+
+[sub_resource type="Resource" id="Resource_eo7ht"]
+script = ExtResource("2_eo7ht")
+metadata/_custom_type_script = "uid://d21x8562pjxpw"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eo7ht"]
+atlas = ExtResource("3_s6vb0")
+region = Rect2(65, 0, 14, 15)
+
+[resource]
+script = ExtResource("2_s6vb0")
+description = "bú vào bá đạo 5 giây liền "
+texture = SubResource("AtlasTexture_eo7ht")
+effects = Array[ExtResource("1_rdb1g")]([SubResource("Resource_eo7ht")])
+metadata/_custom_type_script = "uid://bjxirurou6a6w"

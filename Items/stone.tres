@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3 uid="uid://b6nbjeidr8sjr"]
+
+[ext_resource type="Script" uid="uid://d010ilqm4ja5b" path="res://Items/Item_effect/item_effect.gd" id="1_gqhqt"]
+[ext_resource type="Script" uid="uid://bjxirurou6a6w" path="res://Items/scripts/item_data.gd" id="1_mndqm"]
+[ext_resource type="Texture2D" uid="uid://ddjpq7torw7wf" path="res://Items/sprites/items.png" id="2_6sq6v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqhqt"]
+atlas = ExtResource("2_6sq6v")
+region = Rect2(65, 0, 29, 32)
+
+[resource]
+script = ExtResource("1_mndqm")
+name = "Cục Đá "
+description = "Chả để làm gì để vô cho có thôi 
+"
+texture = SubResource("AtlasTexture_gqhqt")
+metadata/_custom_type_script = "uid://bjxirurou6a6w"

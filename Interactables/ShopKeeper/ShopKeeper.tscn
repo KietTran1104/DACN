@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://bs58yqxjjjklw"]
+
+[ext_resource type="Script" uid="uid://chu75lfsovn3x" path="res://Interactables/ShopKeeper/shop_keeper.gd" id="1_kblkj"]
+[ext_resource type="PackedScene" uid="uid://bi8crg3nv50qw" path="res://npc/npc.tscn" id="2_r8mie"]
+[ext_resource type="Resource" uid="uid://bi8crg3nv50qw" path="res://npc/npc.tscn" id="3_v6y8c"]
+
+[node name="ShopKeeper" type="Node2D"]
+script = ExtResource("1_kblkj")
+
+[node name="Npc" parent="." instance=ExtResource("2_r8mie")]
+npc_resource = ExtResource("3_v6y8c")

@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://bito86qh5uoy8"]
+
+[ext_resource type="Texture2D" uid="uid://50qsetijpxyc" path="res://Tile maps/Sprites/tileset-grassland-props.png" id="1_pdsbr"]
+
+[resource]
+atlas = ExtResource("1_pdsbr")
+region = Rect2(78, 42, 47, 59)

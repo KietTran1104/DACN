@@ -1,0 +1,77 @@
+[gd_scene load_steps=14 format=3 uid="uid://dssxx4cysy8t3"]
+
+[ext_resource type="Script" uid="uid://d2ahjwju48ccu" path="res://GeneralNodes/Pickupbox/PickupBox.gd" id="1_kwwxc"]
+[ext_resource type="Texture2D" uid="uid://cn6ytrofug26p" path="res://Player/item/coin_small/frame0000.png" id="2_n8wnn"]
+[ext_resource type="Texture2D" uid="uid://xkxagj4ddppl" path="res://Player/item/coin_small/frame0002.png" id="3_mub17"]
+[ext_resource type="Texture2D" uid="uid://b8hdscnbm0m8d" path="res://Player/item/coin_small/frame0004.png" id="4_3ehq3"]
+[ext_resource type="Texture2D" uid="uid://cjnypoh0jjt2a" path="res://Player/item/coin_small/frame0006.png" id="5_3eu2v"]
+[ext_resource type="Texture2D" uid="uid://c71el5etxhwdx" path="res://Player/item/coin_small/frame0010.png" id="6_qxs7r"]
+[ext_resource type="Texture2D" uid="uid://pbvwg1mcuoov" path="res://Player/item/coin_small/frame0012.png" id="7_3tby6"]
+[ext_resource type="PackedScene" uid="uid://cc7dplnn1bcdx" path="res://GeneralNodes/HitBox/hit_box.tscn" id="8_kwwxc"]
+
+[sub_resource type="Animation" id="Animation_hw6th"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_n8wnn")]
+}
+
+[sub_resource type="Animation" id="Animation_im4no"]
+resource_name = "spin"
+length = 1.4
+loop_mode = 2
+capture_included = true
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2, 0.5, 0.8, 1.1, 1.3666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 2,
+"values": [ExtResource("3_mub17"), ExtResource("4_3ehq3"), ExtResource("5_3eu2v"), ExtResource("6_qxs7r"), ExtResource("7_3tby6")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kb578"]
+_data = {
+&"RESET": SubResource("Animation_hw6th"),
+&"spin": SubResource("Animation_im4no")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8wnn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_084jy"]
+
+[node name="coin" type="Node2D"]
+script = ExtResource("1_kwwxc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_n8wnn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_kb578")
+}
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_n8wnn")
+
+[node name="HitBox" parent="." instance=ExtResource("8_kwwxc")]
+collision_layer = 512
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("RectangleShape2D_084jy")

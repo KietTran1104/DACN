@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=7 format=3 uid="uid://p3xw5ei32gnj"]
+
+[ext_resource type="Script" uid="uid://d010ilqm4ja5b" path="res://Items/Item_effect/item_effect.gd" id="1_7dlon"]
+[ext_resource type="Script" uid="uid://cfpef40qs3exw" path="res://Items/Item_effect/item_effectbuffattack.gd" id="2_3cwn1"]
+[ext_resource type="Script" uid="uid://bjxirurou6a6w" path="res://Items/scripts/item_data.gd" id="2_lrxjq"]
+[ext_resource type="Texture2D" uid="uid://dai4ny6ciib0u" path="res://Items/sprites/All Potions/Purple potions/poç¦o roxa.png" id="3_lrxjq"]
+
+[sub_resource type="Resource" id="Resource_hyorn"]
+script = ExtResource("2_3cwn1")
+metadata/_custom_type_script = "uid://cfpef40qs3exw"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cwn1"]
+atlas = ExtResource("3_lrxjq")
+region = Rect2(32, 0, 16, 17)
+
+[resource]
+script = ExtResource("2_lrxjq")
+description = "thuốc tăng lực hiệu bò húc
+"
+texture = SubResource("AtlasTexture_3cwn1")
+effects = Array[ExtResource("1_7dlon")]([SubResource("Resource_hyorn")])
+metadata/_custom_type_script = "uid://bjxirurou6a6w"

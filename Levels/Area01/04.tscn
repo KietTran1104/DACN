@@ -1,0 +1,54 @@
+[gd_scene load_steps=11 format=3 uid="uid://cliberh4qmcxp"]
+
+[ext_resource type="Script" uid="uid://bdd60vu1neqnx" path="res://Levels/scripts/level.gd" id="1_63iu3"]
+[ext_resource type="PackedScene" uid="uid://db3pnxlkan77j" path="res://Tile maps/grass-01.tscn" id="2_oykgd"]
+[ext_resource type="PackedScene" uid="uid://cs4df5t02rh81" path="res://Levels/player_spawn.tscn" id="3_kr28r"]
+[ext_resource type="PackedScene" uid="uid://ckqgstgtg7f3u" path="res://Levels/LevelTransition.tscn" id="4_d0id7"]
+[ext_resource type="PackedScene" uid="uid://n2yxvfn5ccn0" path="res://Props/Plants/plantblock1.tscn" id="5_d0id7"]
+[ext_resource type="Texture2D" uid="uid://yoh86o0trii0" path="res://Props/Sprites/Pixel Tree Animated Pack - Helm3t/PNG/No Shadow/Tree 1/Tree1_cut_left6_ns.png" id="6_5ckhh"]
+[ext_resource type="Texture2D" uid="uid://cqhqrtul0usbr" path="res://Props/Sprites/Pixel Tree Animated Pack - Helm3t/PNG/No Shadow/Tree 1/Tree1_log_ns.png" id="7_5ckhh"]
+[ext_resource type="Texture2D" uid="uid://dhn85k1sghdh0" path="res://Props/Sprites/Pixel Tree Animated Pack - Helm3t/PNG/No Shadow/Tree 1/Tree1_cut_right6_ns.png" id="7_71foy"]
+[ext_resource type="Texture2D" uid="uid://cwa43cokruvg5" path="res://Tile maps/Sprites/Pixel Trees Pack – Seasonal & Stylized/Tree2_Shadow.png" id="9_71foy"]
+[ext_resource type="PackedScene" uid="uid://b4otirjh8uuo6" path="res://Props/Plants/plant.tscn" id="10_p2fdc"]
+
+[node name="04" type="Node2D"]
+script = ExtResource("1_63iu3")
+
+[node name="Grass01" parent="." instance=ExtResource("2_oykgd")]
+position = Vector2(-2, -1)
+layer_0/tile_data = PackedInt32Array(-1, 131072, 5, 65535, 131072, 5, 0, 131072, 5, 65536, 0, 0, 131073, 0, 0, 196610, 65536, 2, 196611, 0, 0, 262148, 65536, 1, 327685, 65536, 1, 327686, 65536, 2, 393224, 65536, 1, 393225, 65536, 1, -65536, 131072, 5, -65535, 131072, 5, -65534, 131072, 5, -65533, 131072, 5, -65532, 131072, 5, -65531, 458752, 5, -65530, 196608, 0, -65529, 196608, 3, -65528, 524288, 5, 9, 131072, 5, 10, 131072, 5, 11, 131072, 5, -65525, 131072, 5, -65524, 131072, 5, -65523, 131072, 5, -65522, 131072, 5, -65526, 131072, 5, -65527, 131072, 5, 1, 131072, 5, 131072, 0, 0, 196607, 655360, 5, 262143, 655360, 5, 131070, 0, 0, 65534, 131072, 5, -2, 131072, 5, -65537, 196608, 3, -65538, 196608, 3, -131072, 196608, 3, -131071, 196608, 3, -131070, 196608, 3, -131069, 196608, 3, -131068, 196608, 3, -131067, 458752, 4, -131066, 0, 0, -131065, 196608, 3, -131064, 524288, 4, -131063, 196608, 3, -131062, 196608, 3, -131061, 196608, 3, -131060, 196608, 3, -131059, 196608, 3, -131058, 196608, 3, -131057, 196608, 3, 14, 131072, 5, 65550, 65536, 2, 131086, 65536, 2, 196622, 0, 0, 262158, 0, 0, 327694, 0, 0, 393230, 0, 0, 458766, 0, 0, 458767, 0, 0, 393231, 0, 0, 262160, 655360, 5, 196624, 655360, 5, 196623, 0, 0, 131087, 0, 0, 65551, 65536, 2, 15, 131072, 5, -65521, 131072, 5, 262159, 0, 0, 327695, 0, 0, 458765, 0, 0, 458764, 0, 0, 458763, 0, 0, 458762, 65536, 2, 458761, 65536, 2, 458760, 65536, 2, 458759, 0, 0, 393222, 65536, 1, 393221, 0, 0, 393220, 0, 0, 393219, 0, 0, 393218, 0, 0, 393217, 0, 0, 393216, 0, 0, 458752, 0, 0, 524287, 655360, 5, 458753, 0, 0, 458754, 0, 0, 458755, 0, 0, 458756, 0, 0, 458757, 0, 0, 458758, 0, 0, 524286, 0, 0, 458750, 0, 0, 393214, 0, 0, 327678, 0, 0, 262142, 0, 0, 196606, 0, 0, 393215, 655360, 5, 458751, 655360, 5, 327679, 655360, 5, 131071, 655360, 5, 196608, 0, 0, 262144, 0, 0, 327680, 0, 0, 65537, 0, 0, 262146, 65536, 2, 327682, 0, 0, 131074, 65536, 2, 65538, 65536, 2, 196609, 0, 0, 262145, 0, 0, 327681, 0, 0, 262147, 65536, 2, 131076, 65536, 1, 65540, 65536, 1, 4, 131072, 5, 196612, 65536, 1, 327684, 0, 0, 327683, 0, 0, 2, 131072, 5, 3, 131072, 5, 65539, 65536, 2, 131075, 0, 0, 5, 458752, 6, 65541, 65536, 1, 131077, 65536, 2, 196613, 65536, 2, 262149, 65536, 1, 131078, 196608, 0, 196614, 196608, 0, 262150, 196608, 0, 65542, 65536, 2, 6, 196608, 0, 262152, 65536, 2, 196616, 65536, 0, 131080, 65536, 2, 327688, 0, 0, 327689, 0, 0, 262153, 65536, 2, 65544, 65536, 2, 8, 524288, 6, 131081, 65536, 2, 65545, 65536, 2, 65546, 65536, 2, 65547, 65536, 0, 65548, 0, 0, 12, 131072, 5, 131084, 65536, 2, 13, 131072, 5, 65549, 0, 0, 131085, 65536, 2, 196621, 0, 0, 262157, 0, 0, 327693, 0, 0, 393229, 0, 0, 393228, 0, 0, 393227, 65536, 2, 393226, 65536, 1, 327690, 65536, 1, 327691, 65536, 2, 262156, 65536, 2, 196620, 65536, 2, 196619, 65536, 1, 262155, 65536, 1, 327692, 65536, 2, 131083, 65536, 1, 131082, 65536, 0, 196618, 0, 0, 262154, 65536, 2, 196617, 65536, 2, 589822, 0, 0, 589823, 655360, 5, 524288, 655360, 4, 524289, 786432, 4, 524290, 786432, 4, 524291, 786432, 4, 524292, 786432, 4, 524293, 786432, 4, 524294, 786432, 4, 524295, 786432, 4, 524296, 786432, 4, 524297, 786432, 4, 524298, 720896, 4, 524299, 786432, 4, 524300, 786432, 4, 524301, 786432, 4, 524302, 786432, 4, 524303, 917504, 4, 524304, 655360, 5, 458768, 655360, 5, 131088, 655360, 5, 65552, 655360, 6, 16, 131072, 5, -65520, 131072, 5, -131056, 196608, 3, 327696, 655360, 5, 393232, 655360, 5, 7, 65536, 2, 65543, 65536, 2, 131079, 65536, 2, 196615, 65536, 2, 262151, 65536, 2, 327687, 65536, 2, 393223, 65536, 2)
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("3_kr28r")]
+position = Vector2(265, 206)
+
+[node name="Door_to_01" parent="." instance=ExtResource("4_d0id7")]
+position = Vector2(223, -32)
+level = "uid://dmhxu0djupk6j"
+target_transition_area = "Door_back_to_04"
+size = 3
+side = 2
+
+[node name="Tree1CutLeft6Ns" type="Sprite2D" parent="."]
+position = Vector2(448, 55)
+texture = ExtResource("6_5ckhh")
+
+[node name="Tree1CutRight6Ns" type="Sprite2D" parent="."]
+position = Vector2(106, 46)
+texture = ExtResource("7_71foy")
+
+[node name="Tree1LogNs" type="Sprite2D" parent="."]
+position = Vector2(61, 115)
+texture = ExtResource("7_5ckhh")
+
+[node name="Plantblock1" parent="." instance=ExtResource("5_d0id7")]
+position = Vector2(487, 226)
+
+[node name="Plantblock2" parent="." instance=ExtResource("5_d0id7")]
+position = Vector2(32, 223)
+
+[node name="Tree2Shadow" type="Sprite2D" parent="."]
+position = Vector2(452, 85)
+texture = ExtResource("9_71foy")
+
+[node name="Plant" parent="." instance=ExtResource("10_p2fdc")]
+position = Vector2(172, 117)
