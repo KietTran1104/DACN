@@ -14,4 +14,5 @@ name = "Cục Đá "
 description = "Chả để làm gì để vô cho có thôi 
 "
 texture = SubResource("AtlasTexture_gqhqt")
+cost = 67
 metadata/_custom_type_script = "uid://bjxirurou6a6w"

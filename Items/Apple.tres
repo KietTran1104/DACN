@@ -20,5 +20,6 @@ script = ExtResource("2_06x63")
 name = "Apple"
 description = "Quả téo"
 texture = SubResource("AtlasTexture_tvwfu")
+cost = 50
 effects = Array[ExtResource("1_3h2xm")]([SubResource("Resource_4bpjo")])
 metadata/_custom_type_script = "uid://bjxirurou6a6w"

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c7618mlo6ajma" path="res://Interactables/Dialog/sprites/dialog_interactable.png" id="1_nnyde"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cxorq"]
-size = Vector2(44, 32)
+size = Vector2(44, 76)
 
 [sub_resource type="Animation" id="Animation_cxorq"]
 length = 0.001
@@ -133,6 +133,7 @@ monitorable = false
 script = ExtResource("1_cxorq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+z_index = 100
 shape = SubResource("RectangleShape2D_cxorq")
 debug_color = Color(0.900297, 1, 0.025840001, 0)
 

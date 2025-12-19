@@ -11,7 +11,7 @@ var do_behavior : bool = true
 
 @export var npc_resource : NPCResource : set = _set_npc_resource
 
-@onready var animation: AnimationPlayer = $AnimationPlayer
+@onready var animation: AnimationPlayer =  $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
 
 

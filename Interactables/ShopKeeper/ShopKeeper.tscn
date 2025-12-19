@@ -1,11 +1,191 @@
-[gd_scene load_steps=4 format=3 uid="uid://bs58yqxjjjklw"]
+[gd_scene load_steps=15 format=3 uid="uid://6h7ieij8j6pi"]
 
-[ext_resource type="Script" uid="uid://chu75lfsovn3x" path="res://Interactables/ShopKeeper/shop_keeper.gd" id="1_kblkj"]
-[ext_resource type="PackedScene" uid="uid://bi8crg3nv50qw" path="res://npc/npc.tscn" id="2_r8mie"]
-[ext_resource type="Resource" uid="uid://bi8crg3nv50qw" path="res://npc/npc.tscn" id="3_v6y8c"]
+[ext_resource type="Script" uid="uid://dhlldjwpgq600" path="res://Interactables/ShopKeeper/shopkeeper.gd" id="1_ma05v"]
+[ext_resource type="PackedScene" uid="uid://bi8crg3nv50qw" path="res://npc/npc.tscn" id="2_2jsvy"]
+[ext_resource type="Resource" uid="uid://527g3dhfubbt" path="res://npc/00_npcs/shopkeeper.tres" id="3_bmhju"]
+[ext_resource type="Script" uid="uid://2nok747j7g2p" path="res://Interactables/Dialog/Script/dialog_interact.gd" id="4_a1dt7"]
+[ext_resource type="Texture2D" uid="uid://c7618mlo6ajma" path="res://Interactables/Dialog/sprites/dialog_interactable.png" id="5_kext6"]
+[ext_resource type="Script" uid="uid://bs2j0omgl2ke2" path="res://Interactables/Dialog/Script/dialog_text.gd" id="5_osa4q"]
+[ext_resource type="Script" uid="uid://c562ywkayjeiu" path="res://Interactables/Dialog/Script/dialog_choice.gd" id="6_yxhop"]
+[ext_resource type="Script" uid="uid://d1cs5t320yk4s" path="res://Interactables/Dialog/Script/dialog_branch.gd" id="7_a1dt7"]
 
-[node name="ShopKeeper" type="Node2D"]
-script = ExtResource("1_kblkj")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxorq"]
+size = Vector2(44, 76)
 
-[node name="Npc" parent="." instance=ExtResource("2_r8mie")]
-npc_resource = ExtResource("3_v6y8c")
+[sub_resource type="Animation" id="Animation_cxorq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, -53)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_nnyde"]
+resource_name = "default"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, -53)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0bdkn"]
+resource_name = "hide"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, -56), Vector2(2, -53)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5d1jc"]
+resource_name = "show"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, -53), Vector2(2, -56)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0bdkn"]
+_data = {
+&"RESET": SubResource("Animation_cxorq"),
+&"default": SubResource("Animation_nnyde"),
+&"hide": SubResource("Animation_0bdkn"),
+&"show": SubResource("Animation_5d1jc")
+}
+
+[node name="Shopkeeper" type="Node2D"]
+script = ExtResource("1_ma05v")
+
+[node name="NPC" parent="." instance=ExtResource("2_2jsvy")]
+npc_resource = ExtResource("3_bmhju")
+
+[node name="DialogInteract2" type="Area2D" parent="NPC"]
+process_mode = 3
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("4_a1dt7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC/DialogInteract2"]
+z_index = 100
+shape = SubResource("RectangleShape2D_cxorq")
+debug_color = Color(0.900297, 1, 0.025840001, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="NPC/DialogInteract2"]
+position = Vector2(2, -53)
+texture = ExtResource("5_kext6")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="NPC/DialogInteract2"]
+process_mode = 3
+libraries = {
+&"": SubResource("AnimationLibrary_0bdkn")
+}
+autoplay = "default"
+
+[node name="DialogText" type="Node" parent="NPC/DialogInteract2"]
+script = ExtResource("5_osa4q")
+text = "Bạn có hứng thú mua gì ko?                         "
+npc_info = ExtResource("3_bmhju")
+metadata/_custom_type_script = "uid://bs2j0omgl2ke2"
+
+[node name="DialogChoice" type="Node" parent="NPC/DialogInteract2"]
+script = ExtResource("6_yxhop")
+npc_info = ExtResource("3_bmhju")
+metadata/_custom_type_script = "uid://c562ywkayjeiu"
+
+[node name="DialogBranch" type="Node" parent="NPC/DialogInteract2/DialogChoice"]
+script = ExtResource("7_a1dt7")
+text = "Yes"
+npc_info = ExtResource("3_bmhju")
+metadata/_custom_type_script = "uid://d1cs5t320yk4s"
+
+[node name="DialogBranch2" type="Node" parent="NPC/DialogInteract2/DialogChoice"]
+script = ExtResource("7_a1dt7")
+text = "Nah"
+npc_info = ExtResource("3_bmhju")
+metadata/_custom_type_script = "uid://d1cs5t320yk4s"
+
+[node name="DialogText" type="Node" parent="NPC/DialogInteract2/DialogChoice/DialogBranch2"]
+script = ExtResource("5_osa4q")
+text = "hãy quay lại khi bạn muốn mua gì đó nhé"
+npc_info = ExtResource("3_bmhju")
+metadata/_custom_type_script = "uid://bs2j0omgl2ke2"

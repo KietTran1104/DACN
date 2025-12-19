@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://coy7pnb6rce1s"]
+[gd_scene load_steps=5 format=3 uid="uid://coy7pnb6rce1s"]
 
+[ext_resource type="Script" uid="uid://cain5ubfjft1w" path="res://GUI/shop_menu/shopitembutton.gd" id="1_mg5ul"]
 [ext_resource type="Texture2D" uid="uid://ddjpq7torw7wf" path="res://Items/sprites/items.png" id="1_pdu46"]
 
 [sub_resource type="SystemFont" id="SystemFont_mg5ul"]
+subpixel_positioning = 0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6o5p8"]
 atlas = ExtResource("1_pdu46")
@@ -16,6 +18,7 @@ offset_right = 371.0
 offset_bottom = 62.0
 text = "
 "
+script = ExtResource("1_mg5ul")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0

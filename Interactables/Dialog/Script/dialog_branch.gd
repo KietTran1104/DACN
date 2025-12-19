@@ -5,23 +5,17 @@ class_name DialogBranch extends DialogItem
 signal selected
 
 @export var text : String = "ok..." : set = _set_text
-
 var dialog_items : Array[ DialogItem ]
 
-
-
+ 
 func _ready() -> void:
 	super()
-	
 	if Engine.is_editor_hint():
 		return
-	
 	for c in get_children():
 		if c is DialogItem:
 			dialog_items.append( c )
 	pass
-
-
 
 func _set_editor_display() -> void:
 	var _p = get_parent()
@@ -33,7 +27,6 @@ func _set_editor_display() -> void:
 		pass
 	pass
 
-
 func set_related_text() -> void:
 	var _p = get_parent()
 	var _p2 = _p.get_parent()
@@ -42,8 +35,6 @@ func set_related_text() -> void:
 	if _t is DialogText:
 		example_dialog.set_dialog_text( _t )
 		example_dialog.content.visible_characters = -1
-
-
 
 func _set_text( value : String ) -> void:
 	text = value

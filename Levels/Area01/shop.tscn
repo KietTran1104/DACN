@@ -1,13 +1,20 @@
-[gd_scene load_steps=9 format=4 uid="uid://dxrlbyefpblwk"]
+[gd_scene load_steps=16 format=4 uid="uid://dxrlbyefpblwk"]
 
 [ext_resource type="Script" uid="uid://bdd60vu1neqnx" path="res://Levels/scripts/level.gd" id="1_eqarn"]
 [ext_resource type="PackedScene" uid="uid://cs4df5t02rh81" path="res://Levels/player_spawn.tscn" id="2_ptgsk"]
 [ext_resource type="PackedScene" uid="uid://ckqgstgtg7f3u" path="res://Levels/LevelTransition.tscn" id="3_o7qpl"]
 [ext_resource type="PackedScene" uid="uid://b3gjwlmyt3nrt" path="res://Tile maps/ShopTileMapLayer.tscn" id="4_2c37w"]
 [ext_resource type="PackedScene" uid="uid://db3pnxlkan77j" path="res://Tile maps/grass-01.tscn" id="5_ptgsk"]
+[ext_resource type="PackedScene" uid="uid://6h7ieij8j6pi" path="res://Interactables/ShopKeeper/shopkeeper.tscn" id="6_rg3jc"]
 [ext_resource type="PackedScene" uid="uid://bi8crg3nv50qw" path="res://npc/npc.tscn" id="7_37wf0"]
-[ext_resource type="PackedScene" uid="uid://dpenv0euqqlkg" path="res://npc/NPC_Behavior_Patrol.tscn" id="8_rg3jc"]
-[ext_resource type="PackedScene" uid="uid://dyhn3j7qk4dqw" path="res://npc/Patrol_Location.tscn" id="9_qp3mu"]
+[ext_resource type="Script" uid="uid://bjxirurou6a6w" path="res://Items/scripts/item_data.gd" id="7_c7av4"]
+[ext_resource type="Resource" uid="uid://bk6urliub4fqk" path="res://Items/gem.tres" id="8_0e6r1"]
+[ext_resource type="PackedScene" uid="uid://dapdr3ojo2pha" path="res://npc/npc_behavior_wander.tscn" id="9_37wf0"]
+[ext_resource type="Resource" uid="uid://b3sk2jt83ms45" path="res://Items/Apple.tres" id="9_tx7sr"]
+[ext_resource type="Resource" uid="uid://bmogp5is2wiwf" path="res://Items/potion.tres" id="10_cpnu6"]
+[ext_resource type="Resource" uid="uid://p3xw5ei32gnj" path="res://Items/potionbuffattack.tres" id="11_0eiea"]
+[ext_resource type="Resource" uid="uid://67m6ipgl7gjt" path="res://Items/potioninfinitybuff.tres" id="12_ra86l"]
+[ext_resource type="Resource" uid="uid://b6nbjeidr8sjr" path="res://Items/stone.tres" id="13_o5rmg"]
 
 [node name="shop" type="Node2D"]
 scale = Vector2(1, 0.9938198)
@@ -29,26 +36,13 @@ level = "uid://dmhxu0djupk6j"
 target_transition_area = "Door_To_03"
 side = 3
 
-[node name="Npc" parent="." instance=ExtResource("7_37wf0")]
-position = Vector2(166, 43.267403)
+[node name="Shopkeeper" parent="." instance=ExtResource("6_rg3jc")]
+position = Vector2(-19, 32.198997)
+shop_inventory = Array[ExtResource("7_c7av4")]([ExtResource("8_0e6r1"), ExtResource("9_tx7sr"), ExtResource("10_cpnu6"), ExtResource("11_0eiea"), ExtResource("12_ra86l"), ExtResource("13_o5rmg")])
 
-[node name="NpcBehaviorPatrol" parent="Npc" instance=ExtResource("8_rg3jc")]
+[node name="NPC" parent="." instance=ExtResource("7_37wf0")]
+position = Vector2(144, 127.78977)
 
-[node name="PatrolLocation" parent="Npc/NpcBehaviorPatrol" instance=ExtResource("9_qp3mu")]
-modulate = Color(1, 0, 0, 1)
-position = Vector2(0, -42.261185)
-
-[node name="PatrolLocation2" parent="Npc/NpcBehaviorPatrol" instance=ExtResource("9_qp3mu")]
-modulate = Color(1, 1, 0, 1)
-position = Vector2(4, 139.8644)
-wait_time = 5.0
-
-[node name="PatrolLocation3" parent="Npc/NpcBehaviorPatrol" instance=ExtResource("9_qp3mu")]
-modulate = Color(0, 1, 0, 1)
-position = Vector2(-253, 31.19278)
-wait_time = 3.0
-
-[node name="PatrolLocation4" parent="Npc/NpcBehaviorPatrol" instance=ExtResource("9_qp3mu")]
-modulate = Color(0, 1, 1, 1)
-position = Vector2(85, 30.186562)
-wait_time = 4.0
+[node name="NpcWanderBehavior" parent="NPC" instance=ExtResource("9_37wf0")]
+visible = false
+position = Vector2(-1, 4.024872)

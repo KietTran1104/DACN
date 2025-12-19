@@ -17,5 +17,6 @@ region = Rect2(65, 0, 14, 15)
 script = ExtResource("2_s6vb0")
 description = "bú vào bá đạo 5 giây liền "
 texture = SubResource("AtlasTexture_eo7ht")
+cost = 366
 effects = Array[ExtResource("1_rdb1g")]([SubResource("Resource_eo7ht")])
 metadata/_custom_type_script = "uid://bjxirurou6a6w"

@@ -18,5 +18,6 @@ script = ExtResource("2_lrxjq")
 description = "thuốc tăng lực hiệu bò húc
 "
 texture = SubResource("AtlasTexture_3cwn1")
+cost = 36
 effects = Array[ExtResource("1_7dlon")]([SubResource("Resource_hyorn")])
 metadata/_custom_type_script = "uid://bjxirurou6a6w"
